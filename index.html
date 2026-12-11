@@ -39,7 +39,7 @@
 <div class="ativ"><b id="at-t">…</b><p id="at-d">…</p><small id="at-em"></small></div>
 </div>
 <div class="card"><h3>🌟 Por que começar cedo?</h3><p>Crianças não têm medo das ondas — têm curiosidade. O surf infantil desenvolve equilíbrio, confiança e conexão com o mar. E a mãe que surfa junto cria memórias para a vida inteira.</p></div>
-<div class="card"><h3>📏 Prancha ideal por idade</h3><ul><li><b>4–7 anos:</b> bodyboard ou softboard 6'0"+ na espuma, sempre com a mãe do lado</li><li><b>8–12 anos:</b> softboard 7'0", ondas pequenas e previsíveis</li><li><b>13+:</b> acompanha a trilha adulta do <a href="https://acarolmourad-commits.github.io/asf-manobras/">ASF Manobras</a></li></ul></div>
+<div class="card"><h3>📏 Prancha ideal por idade</h3><ul><li><b>4–7 anos:</b> bodyboard ou softboard 6'0"+ na espuma, sempre com a mãe do lado</li><li><b>8–12 anos:</b> softboard 7'0", ondas pequenas e previsíveis</li><li><b>13+:</b> acompanha a trilha adulta do <a href="https://manobras.asf.surf/">ASF Manobras</a></li></ul></div>
 <div class="card"><h3>🛟 Segurança primeiro: regras de ouro</h3><ul>
 <li><b>Nunca sozinha:</b> criança no mar sempre com um adulto atento a menos de um braço de distância na espuma.</li>
 <li><b>Praia com guarda-vidas:</b> escolha sempre postos de salvamento ativos e pergunte sobre as correntes do dia.</li>
@@ -61,13 +61,13 @@
 <li>Comunicação clara com as famílias sobre condição do mar no dia da aula</li>
 <li>Seguro e protocolo de emergência definidos</li>
 </ul></div>
-<div class="card"><h3>🏖️ Praias perfeitas para o primeiro dia</h3><p>Enseadas calmas como <b>Perequê-Açu</b> e <b>Camburizinho</b> — veja o nível de cada uma no <a href="https://acarolmourad-commits.github.io/asf-praias/">ASF Praias</a> e a condição do dia no <a href="https://acarolmourad-commits.github.io/asf-previsao/">ASF Previsão</a>.</p></div>
+<div class="card"><h3>🏖️ Praias perfeitas para o primeiro dia</h3><p>Enseadas calmas como <b>Perequê-Açu</b> e <b>Camburizinho</b> — veja o nível de cada uma no <a href="https://praias.asf.surf/">ASF Praias</a> e a condição do dia no <a href="https://previsao.asf.surf/">ASF Previsão</a>.</p></div>
 <div class="card faq" onclick="this.classList.toggle('open')"><div class="q">❓ Minha filha não sabe nadar bem. Pode? <span style="float:right">＋</span></div><div class="a"><p>Só na espuma rasa, com colete e supervisão constante. Invista em aulas de natação em paralelo — segurança vem primeiro.</p></div></div>
-<div class="card faq" onclick="this.classList.toggle('open')"><div class="q">❓ Qual a melhor idade para começar? <span style="float:right">＋</span></div><div class="a"><p>Não existe idade mínima — existe a praia certa, o equipamento certo e a paciência certa. Escolinhas costumam aceitar a partir dos 6 anos. O <a href="https://acarolmourad-commits.github.io/asf-memoria/">ASF Memória</a> ensina os termos brincando!</p></div></div>
-<div class="card faq" onclick="this.classList.toggle('open')"><div class="q">❓ Como deixar divertido? <span style="float:right">＋</span></div><div class="a"><p>Transforme em jogo: quem fica em pé primeiro, quem conta mais ondas. E quando saírem da água, celebrem no <a href="https://acarolmourad-commits.github.io/asf-desafio/">Desafio 30</a> em dupla.</p></div></div>
+<div class="card faq" onclick="this.classList.toggle('open')"><div class="q">❓ Qual a melhor idade para começar? <span style="float:right">＋</span></div><div class="a"><p>Não existe idade mínima — existe a praia certa, o equipamento certo e a paciência certa. Escolinhas costumam aceitar a partir dos 6 anos. O <a href="https://memoria.asf.surf/">ASF Memória</a> ensina os termos brincando!</p></div></div>
+<div class="card faq" onclick="this.classList.toggle('open')"><div class="q">❓ Como deixar divertido? <span style="float:right">＋</span></div><div class="a"><p>Transforme em jogo: quem fica em pé primeiro, quem conta mais ondas. E quando saírem da água, celebrem no <a href="https://desafio.asf.surf/">Desafio 30</a> em dupla.</p></div></div>
 <div class="card faq" onclick="this.classList.toggle('open')"><div class="q">❓ Quanto custa em média uma aula infantil? <span style="float:right">＋</span></div><div class="a"><p>No litoral de SP, aulas avulsas infantis costumam variar entre R$ 80 e R$ 150 (com equipamento incluso), e pacotes mensais saem mais em conta. Desconfie de preços muito baixos sem instrutor certificado.</p></div></div>
 </main>
-<footer>Parte da constelação ASF • <a href="https://acarolmourad-commits.github.io/asf-app/">Voltar ao app principal</a></footer>
+<footer>Parte da constelação ASF • <a href="https://asf.surf/">Voltar ao app principal</a></footer>
 <script>
 /* Atividade mãe e filha rotativa: muda automaticamente a cada 5 dias */
 const CICLO=5*24*60*60*1000;
@@ -88,7 +88,7 @@ document.getElementById('at-d').textContent=a.d;
 const dias=Math.ceil((CICLO-(Date.now()%CICLO))/(24*60*60*1000));
 document.getElementById('at-em').textContent='🔄 Nova atividade em '+dias+(dias===1?' dia':' dias');
 </script>
-<footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://acarolmourad-commits.github.io/asf-app/privacidade.html" style="color:#00A8CC">Privacidade</a> · <a href="https://acarolmourad-commits.github.io/asf-app/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html" style="color:#00A8CC">Termos</a></footer>
+<footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://asf.surf/privacidade.html" style="color:#00A8CC">Privacidade</a> · <a href="https://asf.surf/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://asf.surf/termos-de-uso.html" style="color:#00A8CC">Termos</a></footer>
 <script src="https://acarolmourad-commits.github.io/asf-app/asf-network.js" defer></script>
 </body>
 </html>
