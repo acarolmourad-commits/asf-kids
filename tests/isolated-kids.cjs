@@ -67,7 +67,8 @@ const expected=[
    assert.equal(await englishLink.count(),1);
    const geometry=await page.evaluate(()=>({vw:innerWidth,doc:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
    assert(geometry.doc<=geometry.vw+1 && geometry.body<=geometry.vw+1,'horizontal overflow at '+width+'px');
-   await englishLink.focus();await page.keyboard.press('Enter');
+   await englishLink.focus();
+   await Promise.all([page.waitForURL('https://previsao.asf.surf/?lang=en',{waitUntil:'domcontentloaded'}),page.keyboard.press('Enter')]);
    assert.equal(await page.title(),'FIXTURE ASF Forecast');
    assert.deepEqual(errors,[]);
    await ctx.close();console.log('PASS isolated Kids: '+width+'px, 4 keyboard FAQs, activity, English anchor and intercepted link');
