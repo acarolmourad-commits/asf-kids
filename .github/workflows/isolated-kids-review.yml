@@ -1,0 +1,36 @@
+name: Isolated Kids editorial review
+on:
+  pull_request:
+    paths: ['index.html', 'tests/isolated-kids.cjs', '.github/workflows/isolated-kids-review.yml']
+permissions:
+  contents: read
+jobs:
+  editorial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install official browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kids-visual" playwright@1.56.1 --no-audit --no-fund
+          "$RUNNER_TEMP/kids-visual/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+      - name: Prepare pinned public ASF shared assets
+        run: |
+          mkdir "$RUNNER_TEMP/kids-fixtures"
+          base="https://raw.githubusercontent.com/acarolmourad-commits/asf-app/8e45dc578a6db2496822199cce111bb01a907a71"
+          curl --proto '=https' --fail --silent --show-error "$base/asf-standard.css" -o "$RUNNER_TEMP/kids-fixtures/asf-standard.css"
+          curl --proto '=https' --fail --silent --show-error "$base/asf-standard.js" -o "$RUNNER_TEMP/kids-fixtures/asf-standard.js"
+          curl --proto '=https' --fail --silent --show-error "$base/asf-network.js" -o "$RUNNER_TEMP/kids-fixtures/asf-network.js"
+          test "$(git hash-object "$RUNNER_TEMP/kids-fixtures/asf-standard.css")" = acff7f27d43ae000a21f2f87ffc7674a5f26b73b
+          test "$(git hash-object "$RUNNER_TEMP/kids-fixtures/asf-standard.js")" = 4d9dcc4fd91c96c6a86218bd170ad9874e88f9f6
+          test "$(git hash-object "$RUNNER_TEMP/kids-fixtures/asf-network.js")" = 1d8aa5c3c43cc4104d3a118d9930a3c5a7251b39
+      - name: Render local candidate and intercept every page request
+        env:
+          NODE_PATH: ${{ runner.temp }}/kids-visual/node_modules
+          ASF_FIXTURES: ${{ runner.temp }}/kids-fixtures
+        run: node tests/isolated-kids.cjs
